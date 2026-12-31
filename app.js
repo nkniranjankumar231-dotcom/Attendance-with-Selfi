@@ -37,12 +37,12 @@ async function refreshSession() {
 $("loginBtn").addEventListener("click", async () => {
   const email = $("email").value.trim();
   const password = $("password").value;
-  if (!email || !password) return say("Email और password भरें।", true);
+  if (!email || !password) return say("Fill Email and password!", true);
   say("Login हो रहा है...");
   const { error } = await supabase.auth.signInWithPassword({ email, password });
   if (error) return say(error.message, true);
   await refreshSession();
-  say("Login सफल।");
+  say("Login Success।");
 });
 $("logoutBtn").addEventListener("click", async () => {
   await supabase.auth.signOut();
@@ -53,7 +53,7 @@ $("logoutBtn").addEventListener("click", async () => {
   $("checkInBtn").disabled = true;
   $("checkOutBtn").disabled = true;
   setSignedIn(null);
-  say("Logout हो गया।");
+  say("Logout Done!");
 });
 $("startCameraBtn").addEventListener("click", async () => {
   try {
@@ -63,48 +63,48 @@ $("startCameraBtn").addEventListener("click", async () => {
     $("video").classList.remove("hidden");
     $("preview").classList.add("hidden");
     $("captureBtn").disabled = false;
-    say("Camera चालू है।");
+    say("Camera is On!");
   } catch (e) {
-    say("Camera नहीं खुला: " + e.message + "। HTTPS और camera permission जाँचें।", true);
+    say("The camera did not open: " + e.message + "। Check HTTPS and camera permission।", true);
   }
 });
 $("captureBtn").addEventListener("click", () => {
   const video = $("video");
-  if (!video.videoWidth) return say("पहले camera चालू होने दें।", true);
+  if (!video.videoWidth) return say("Let the camera turn on first!", true);
   const canvas = $("canvas");
   canvas.width = video.videoWidth;
   canvas.height = video.videoHeight;
   canvas.getContext("2d").drawImage(video, 0, 0);
   canvas.toBlob(blob => {
-    if (!blob) return say("Selfie capture नहीं हो सकी।", true);
+    if (!blob) return say("Failed to capture selfie!", true);
     selfieBlob = blob;
     $("preview").src = URL.createObjectURL(blob);
     $("preview").classList.remove("hidden");
     video.classList.add("hidden");
-    $("selfieStatus").textContent = "Selfie capture हो गई है।";
+    $("selfieStatus").textContent = "Selfie captured successfully!";
     $("checkInBtn").disabled = false;
     $("checkOutBtn").disabled = false;
     $("retakeBtn").disabled = false;
-    say("अब Check In या Check Out दबाएँ।");
+    say("Now press Check In or Check Out!");
   }, "image/jpeg", 0.85);
 });
 $("retakeBtn").addEventListener("click", () => {
   selfieBlob = null;
   $("preview").classList.add("hidden");
   $("video").classList.remove("hidden");
-  $("selfieStatus").textContent = "नई selfie capture करें।";
+  $("selfieStatus").textContent = "Capture a new selfie!";
   $("checkInBtn").disabled = true;
   $("checkOutBtn").disabled = true;
 });
 async function submitAttendance(type) {
-  if (!selfieBlob) return say("पहले selfie capture करें।", true);
+  if (!selfieBlob) return say("Capture a selfie first!", true);
   const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return say("कृपया फिर से login करें।", true);
+  if (!user) return say("Please log in again!", true);
   const name = $("employeeName").value.trim();
-  if (!name) return say("Employee name भरें।", true);
+  if (!name) return say("Enter employee name।", true);
 
-  if (!navigator.geolocation) return say("इस browser में GPS उपलब्ध नहीं है।", true);
-  say("GPS location प्राप्त हो रही है...");
+  if (!navigator.geolocation) return say("GPS is not available in this browser!", true);
+  say("Fetching GPS location...");
   navigator.geolocation.getCurrentPosition(async position => {
     try {
       const recordId = crypto.randomUUID();
@@ -130,16 +130,16 @@ async function submitAttendance(type) {
         throw insertError;
       }
       $("gpsStatus").textContent = `GPS: ${position.coords.latitude.toFixed(5)}, ${position.coords.longitude.toFixed(5)} (±${Math.round(position.coords.accuracy)}m)`;
-      say(`${type === "check_in" ? "Check-In" : "Check-Out"} सफलतापूर्वक सेव हो गया।`);
+      say(`${type === "check_in" ? "Check-In" : "Check-Out"} Saved successfully!`);
       selfieBlob = null;
       $("checkInBtn").disabled = true;
       $("checkOutBtn").disabled = true;
       $("retakeBtn").disabled = true;
-      $("selfieStatus").textContent = "Attendance selfie सेव हो गई।";
+      $("selfieStatus").textContent = "Attendance selfie saved।";
     } catch (e) {
-      say("Attendance सेव नहीं हुई: " + e.message, true);
+      say("Attendance not saved: " + e.message, true);
     }
-  }, error => say("GPS नहीं मिला: " + error.message + "। Location permission और GPS चालू करें।", true),
+  }, error => say("GPS not found: " + error.message + "। Turn on location permission and GPS।", true),
   { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 });
 }
 $("checkInBtn").addEventListener("click", () => submitAttendance("check_in"));
