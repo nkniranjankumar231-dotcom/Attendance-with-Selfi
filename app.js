@@ -5,8 +5,8 @@ import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js
   Replace both placeholder values below. These are public browser credentials;
   NEVER put a service_role key in this file.
 */
-const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
-const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_OR_PUBLISHABLE_KEY";
+const SUPABASE_URL = "https://etaindcvhhgvrmothfrn.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_inU3yLP9j2K-yrGlvR8PUg_dCBbhFB7";
 const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 const $ = (id) => document.getElementById(id);
@@ -116,13 +116,13 @@ async function submitAttendance(type) {
 
       const { error: insertError } = await supabase.from("attendance").insert({
         id: recordId,
-        employee_id: user.id,
+        employee_uid: user.id,
         employee_email: user.email,
         employee_name: name,
         attendance_type: type,
         latitude: position.coords.latitude,
         longitude: position.coords.longitude,
-        gps_accuracy_m: position.coords.accuracy,
+        accuracy: position.coords.accuracy,
         selfie_path: filePath
       });
       if (insertError) {
