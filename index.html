@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123b66">
+  <title>Company Attendance</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <div class="brand">CA</div>
+      <div><h1>Company Attendance</h1><p>GPS + Live Selfie Attendance</p></div>
+    </header>
+
+    <section class="panel" id="loginPanel">
+      <h2>Employee Login</h2>
+      <label>Email<input id="email" type="email" autocomplete="username" placeholder="employee@company.com"></label>
+      <label>Password<input id="password" type="password" autocomplete="current-password" placeholder="Password"></label>
+      <button id="loginBtn">Login</button>
+      <p class="hint">Employee account Admin द्वारा Supabase में बनाया जाना चाहिए।</p>
+    </section>
+
+    <section class="panel hidden" id="attendancePanel">
+      <div class="userbar"><div><h2>Attendance</h2><p id="userInfo"></p></div><button class="secondary" id="logoutBtn">Logout</button></div>
+      <label>Employee Name<input id="employeeName" type="text" placeholder="अपना नाम लिखें"></label>
+
+      <div class="camera-wrap">
+        <video id="video" autoplay playsinline muted></video>
+        <canvas id="canvas" class="hidden"></canvas>
+        <img id="preview" class="hidden" alt="Captured attendance selfie">
+      </div>
+      <div class="actions">
+        <button id="startCameraBtn" class="secondary">Start Camera</button>
+        <button id="captureBtn" disabled>Capture Selfie</button>
+        <button id="retakeBtn" class="secondary" disabled>Retake</button>
+      </div>
+      <p id="selfieStatus" class="status">Selfie अभी capture नहीं हुई है।</p>
+      <p id="gpsStatus" class="status">GPS: अभी प्राप्त नहीं हुआ।</p>
+      <div class="actions attendance-actions">
+        <button id="checkInBtn" disabled>Check In</button>
+        <button id="checkOutBtn" class="out" disabled>Check Out</button>
+      </div>
+      <p id="message" role="status" class="message"></p>
+    </section>
+
+    <footer>Camera और location permission केवल attendance दर्ज करते समय उपयोग होती है।</footer>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
