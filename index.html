@@ -24,7 +24,7 @@
 
     <section class="panel hidden" id="attendancePanel">
       <div class="userbar"><div><h2>Attendance</h2><p id="userInfo"></p></div><button class="secondary" id="logoutBtn">Logout</button></div>
-      <label>Employee Name<input id="employeeName" type="text" placeholder="अपना नाम लिखें"></label>
+      <label>Employee Name<input id="employeeName" type="text" placeholder="Put Your Name"></label>
 
       <div class="camera-wrap">
         <video id="video" autoplay playsinline muted></video>
@@ -36,8 +36,8 @@
         <button id="captureBtn" disabled>Capture Selfie</button>
         <button id="retakeBtn" class="secondary" disabled>Retake</button>
       </div>
-      <p id="selfieStatus" class="status">Selfie अभी capture नहीं हुई है।</p>
-      <p id="gpsStatus" class="status">GPS: अभी प्राप्त नहीं हुआ।</p>
+      <p id="selfieStatus" class="status">Selfie has not been captured yet!</p>
+      <p id="gpsStatus" class="status">GPS: Not received yet!</p>
       <div class="actions attendance-actions">
         <button id="checkInBtn" disabled>Check In</button>
         <button id="checkOutBtn" class="out" disabled>Check Out</button>
@@ -45,7 +45,7 @@
       <p id="message" role="status" class="message"></p>
     </section>
 
-    <footer>Camera और location permission केवल attendance दर्ज करते समय उपयोग होती है।</footer>
+    <footer>Camera and location permissions are used only when marking attendance!</footer>
   </main>
   <script type="module" src="app.js"></script>
 </body>
